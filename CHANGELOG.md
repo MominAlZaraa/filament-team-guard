@@ -4,6 +4,16 @@ All notable changes to `mominalzaraa/filament-team-guard` will be documented in 
 
 This is an enhanced version of [stephenjude/filament-jetstream](https://github.com/stephenjude/filament-jetstream), which itself is inspired by the original [Laravel Jetstream](https://github.com/laravel/jetstream) package.
 
+## v2.1.3 - 2026-12-08
+
+### Security
+
+- Enabled **GitHub immutable releases** for this repository so new release tags cannot be moved after publish (Plumb supply-chain check).
+
+### Changed
+
+- **Update Changelog** workflow — install PHP with mbstring before running the changelog updater; allow `workflow_dispatch`.
+
 ## v2.1.2 - 2026-12-08
 
 ### Fixes
