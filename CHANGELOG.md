@@ -4,6 +4,21 @@ All notable changes to `mominalzaraa/filament-team-guard` will be documented in 
 
 This is an enhanced version of [stephenjude/filament-jetstream](https://github.com/stephenjude/filament-jetstream), which itself is inspired by the original [Laravel Jetstream](https://github.com/laravel/jetstream) package.
 
+## v2.1.2 - 2026-12-08
+
+### Fixes
+
+- **Filament 5.10+ table queries** — `Table::query()` must receive an Eloquent `Builder`, not a `Relation`. Updated:
+  - `PasskeyAuthentication` → `passkeys()->getQuery()->latest()`
+  - `PendingTeamInvitations` → `teamInvitations()->getQuery()->latest()`
+  - `ManageApiTokens` → `tokens()->getQuery()->latest()`
+
+  Prevents `TypeError` when rendering team invitation, API token, and passkey tables (`applyQueryScopes(): Argument #1 ($query) must be of type Builder, HasMany given`).
+
+### Tests
+
+- Added regression coverage ensuring those table queries call `getQuery()` before `latest()`.
+
 ## v2.1.1 - 2026-07-03
 
 ### Fixes

@@ -38,7 +38,8 @@ class PasskeyAuthentication extends PasskeysComponent implements HasActions, Has
     public function table(Table $table): Table
     {
         return $table
-            ->query(fn () => $this->getUser()->passkeys()->latest())
+            // Filament 5.10+ Table::query() requires an Eloquent Builder, not a Relation.
+            ->query(fn () => $this->getUser()->passkeys()->getQuery()->latest())
             ->columns([
                 Stack::make([
                     TextColumn::make('name')

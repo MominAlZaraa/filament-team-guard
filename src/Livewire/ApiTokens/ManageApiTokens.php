@@ -22,7 +22,8 @@ class ManageApiTokens extends BaseLivewireComponent implements HasTable
     public function table(Table $table): Table
     {
         return $table
-            ->query(fn () => $this->authUser()->tokens()->latest())
+            // Filament 5.10+ Table::query() requires an Eloquent Builder, not a Relation.
+            ->query(fn () => $this->authUser()->tokens()->getQuery()->latest())
             ->columns([
                 Tables\Columns\Layout\Split::make([
                     Tables\Columns\TextColumn::make('name'),

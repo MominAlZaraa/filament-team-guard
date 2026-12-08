@@ -28,7 +28,8 @@ class PendingTeamInvitations extends BaseLivewireComponent implements Tables\Con
     public function table(Table $table): Table
     {
         return $table
-            ->query(fn () => $this->team->teamInvitations()->latest())
+            // Filament 5.10+ Table::query() requires an Eloquent Builder, not a Relation.
+            ->query(fn () => $this->team->teamInvitations()->getQuery()->latest())
             ->columns([
                 Tables\Columns\Layout\Split::make([
                     Tables\Columns\TextColumn::make('email'),
